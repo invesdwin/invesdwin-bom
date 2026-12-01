@@ -2118,6 +2118,43 @@
 	<build>
 		<pluginManagement>
 			<plugins>
+<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-checkstyle-plugin</artifactId>
+					<!-- SINGLE DEFINITION of the checkstyle gate: the plugin version, the checkstyle API it runs on
+					     (8.25 - newer checkstyles break invesdwin-checkstyle-plugin 1.0.4 with
+					     "DetailAST class/interface was expected") and the custom checks. A module either declares the
+					     plugin bare or runs it through the checkstyle profile; either way it inherits this. -->
+					<version>3.1.0</version>
+					<dependencies>
+						<!-- checkstyle pinned to 8.25:
+						invesdwin-checkstyle-plugin 1.0.4 compiles against
+						that API; newer checkstyles break it with
+						"DetailAST class/interface was expected" -->
+						<dependency>
+							<groupId>com.puppycrawl.tools</groupId>
+							<artifactId>checkstyle</artifactId>
+							<version>8.25</version>
+						</dependency>
+						<dependency>
+							<groupId>de.invesdwin</groupId>
+							<artifactId>invesdwin-checkstyle-plugin</artifactId>
+							<version>1.0.4</version>
+						</dependency>
+					</dependencies>
+					<configuration>
+						<configLocation>${basedir}/.settings/checkstyle.config.xml</configLocation>
+						<propertyExpansion>config_loc=${basedir}/.settings</propertyExpansion>
+						<inputEncoding>UTF-8</inputEncoding>
+						<includeTestSourceDirectory>true</includeTestSourceDirectory>
+						<includeResources>false</includeResources>
+						<includeTestResources>false</includeTestResources>
+						<linkXRef>false</linkXRef>
+						<consoleOutput>true</consoleOutput>
+						<failsOnError>false</failsOnError>
+						<violationSeverity>error</violationSeverity>
+					</configuration>
+				</plugin>
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-compiler-plugin</artifactId>
@@ -2842,35 +2879,7 @@
 					<plugin>
 						<groupId>org.apache.maven.plugins</groupId>
 						<artifactId>maven-checkstyle-plugin</artifactId>
-						<version>3.1.0</version>
-						<dependencies>
-							<!-- checkstyle pinned to 8.25:
-							invesdwin-checkstyle-plugin 1.0.4 compiles against
-							that API; newer checkstyles break it with
-							"DetailAST class/interface was expected" -->
-							<dependency>
-								<groupId>com.puppycrawl.tools</groupId>
-								<artifactId>checkstyle</artifactId>
-								<version>8.25</version>
-							</dependency>
-							<dependency>
-								<groupId>de.invesdwin</groupId>
-								<artifactId>invesdwin-checkstyle-plugin</artifactId>
-								<version>1.0.4</version>
-							</dependency>
-						</dependencies>
-						<configuration>
-							<configLocation>${basedir}/.settings/checkstyle.config.xml</configLocation>
-							<propertyExpansion>config_loc=${basedir}/.settings</propertyExpansion>
-							<inputEncoding>UTF-8</inputEncoding>
-							<includeTestSourceDirectory>true</includeTestSourceDirectory>
-							<includeResources>false</includeResources>
-							<includeTestResources>false</includeTestResources>
-							<linkXRef>false</linkXRef>
-							<consoleOutput>true</consoleOutput>
-							<failsOnError>false</failsOnError>
-							<violationSeverity>error</violationSeverity>
-						</configuration>
+						<!-- version, dependencies and configuration come from build/pluginManagement -->
 					</plugin>
 				</plugins>
 			</build>
