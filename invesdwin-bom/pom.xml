@@ -144,6 +144,9 @@
 		<version.plexus-interpolation>1.29</version.plexus-interpolation>
 		<version.maven-plugin-plugin>3.15.2</version.maven-plugin-plugin>
 		<version.maven-compiler-plugin>3.14.1</version.maven-compiler-plugin>
+		<!-- Format of ${maven.build.timestamp} used solely by the bound checkstyle cacheFile name: a fresh cache file
+		     per Maven session defeats Checkstyle's cache skipping cached-clean files on non-clean builds (clean
+		     install deletes the default target/checkstyle-cachefile anyway). -->
 		<maven.build.timestamp.format>yyyy-MM-dd'T'HH:mm:ssX</maven.build.timestamp.format>
 		<version.plexus-compiler-javac-errorprone>2.8.5</version.plexus-compiler-javac-errorprone>
 		<version.checker-qual>3.43.0</version.checker-qual>
