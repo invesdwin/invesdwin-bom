@@ -144,6 +144,7 @@
 		<version.plexus-interpolation>1.29</version.plexus-interpolation>
 		<version.maven-plugin-plugin>3.15.2</version.maven-plugin-plugin>
 		<version.maven-compiler-plugin>3.14.1</version.maven-compiler-plugin>
+		<maven.build.timestamp.format>yyyy-MM-dd'T'HH:mm:ssX</maven.build.timestamp.format>
 		<version.plexus-compiler-javac-errorprone>2.8.5</version.plexus-compiler-javac-errorprone>
 		<version.checker-qual>3.43.0</version.checker-qual>
 		<version.maven-enforcer-plugin>3.6.2</version.maven-enforcer-plugin>
@@ -2123,8 +2124,9 @@
 					<artifactId>maven-checkstyle-plugin</artifactId>
 					<!-- SINGLE DEFINITION of the checkstyle gate: the plugin version, the checkstyle API it runs on
 					     (8.25 - newer checkstyles break invesdwin-checkstyle-plugin 1.0.4 with
-					     "DetailAST class/interface was expected") and the custom checks. A module either declares the
-					     plugin bare or runs it through the checkstyle profile; either way it inherits this. -->
+					     "DetailAST class/interface was expected") and the custom checks. The direct children of this
+					     bom bind that definition in build/plugins so normal builds execute check at
+					     process-test-classes; the multiline configuration is not redefined per module. -->
 					<version>3.1.0</version>
 					<dependencies>
 						<!-- checkstyle pinned to 8.25:
@@ -2854,32 +2856,6 @@
 									${project.build.directory}/jacoco.exec</jacoco-agent.destfile>
 							</systemPropertyVariables>
 						</configuration>
-					</plugin>
-				</plugins>
-			</build>
-		</profile>
-		<profile>
-			<id>checkstyle</id>
-			<activation>
-				<!-- use "mvn -Pcheckstyle verify" (or plain install with the
-				profile active) to run the Eclipse checkstyle rules via maven:
-				each module carries its generated config at
-				.settings/checkstyle.config.xml (written by
-				invesdwin-maven-plugin's InitializeMojo); the custom checks
-				(InternalImportCheck) come from invesdwin-checkstyle-plugin.
-				CLI-triggered only: run "mvn -o -Pcheckstyle
-				checkstyle:check" inside a module dir (aggregator/bom dirs
-				have no generated config and the check goal fails hard on a
-				missing one). Requires the edited bom installed, because
-				parents resolve from the repository (empty relativePath). -->
-				<activeByDefault>false</activeByDefault>
-			</activation>
-			<build>
-				<plugins>
-					<plugin>
-						<groupId>org.apache.maven.plugins</groupId>
-						<artifactId>maven-checkstyle-plugin</artifactId>
-						<!-- version, dependencies and configuration come from build/pluginManagement -->
 					</plugin>
 				</plugins>
 			</build>
